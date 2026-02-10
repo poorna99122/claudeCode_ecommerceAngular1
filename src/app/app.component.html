@@ -1,0 +1,46 @@
+<main class="page">
+  <header class="hero">
+    <h1>Angular Mock Store</h1>
+    <p>Browse our mock catalog and test ecommerce UI flows with fake product data.</p>
+  </header>
+
+  <section class="filters">
+    <input
+      type="text"
+      placeholder="Search products"
+      [(ngModel)]="searchTerm"
+      aria-label="Search products"
+    />
+
+    <select [(ngModel)]="selectedCategory" aria-label="Filter by category">
+      <option *ngFor="let category of categories" [value]="category">
+        {{ category }}
+      </option>
+    </select>
+  </section>
+
+  <section class="grid" *ngIf="filteredProducts.length; else emptyState">
+    <article class="card" *ngFor="let product of filteredProducts">
+      <img [src]="product.imageUrl" [alt]="product.name" />
+      <div class="content">
+        <p class="category">{{ product.category }}</p>
+        <h2>{{ product.name }}</h2>
+        <p class="description">{{ product.description }}</p>
+        <p class="meta">
+          <span class="price">{{ product.price | currency }}</span>
+          <span>⭐ {{ product.rating }}</span>
+        </p>
+        <button
+          [disabled]="!product.inStock"
+          (click)="addToCart(product)"
+        >
+          {{ product.inStock ? 'Add to Cart' : 'Out of Stock' }}
+        </button>
+      </div>
+    </article>
+  </section>
+
+  <ng-template #emptyState>
+    <p class="empty">No products match your current filters.</p>
+  </ng-template>
+</main>
